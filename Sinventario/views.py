@@ -1,60 +1,65 @@
-from django.shortcuts import render
-from django.http import HttpResponse
+from django.shortcuts import render, redirect
 
 def principal(request):
-    return HttpResponse("<h1>Página Principal</h1>")
+    return render(request, 'paginas/menuprincipal.html', {'titulo': 'Inicio'})
+
+def calculaFac(request):
+    if request.method == 'POST':
+        num = int(request.POST['num'])
+        resultado = 1
+        for i in range(1, num + 1):
+            resultado *= i
+        return render(request, 'paginas/factorial.html', {'resultado': resultado, 'num': num})
+    return render(request, 'paginas/factorial.html')
 
 def principal3(request):
-    return render(request, "paginas/principal.html", {
-        "resultado_fibo": None,
-        "resultado_fact": None,
-        "resultado_inv": None
-    })
-
-def p3(request):
-    return render(request, "paginas/principal3.html")
+    return render(request, 'paginas/menuprincipal.html', {'titulo': 'Menú Principal'})
 
 def fibonacci(request):
-    return render(request, "paginas/fibo.html")
+    if request.method == 'POST':
+        num = int(request.POST['num'])
+        a, b = 0, 1
+        resultado = []
+        for _ in range(num):
+            resultado.append(a)
+            a, b = b, a + b
+        return render(request, 'paginas/fibonacci.html', {'resultado': resultado, 'num': num})
+    return render(request, 'paginas/fibonacci.html')
 
-def invi(request):
-    return render(request, "paginas/invierte.html")
+def invierte(request):
+    resultado = None
+    texto = ''
+    if request.method == 'POST':
+        texto = request.POST['texto']
+        resultado = texto[::-1]
+        return render(request, 'paginas/invierte.html', {'resultado': resultado, 'texto': texto})
+    return render(request, 'paginas/invierte.html', {'texto': texto})
 
-def factorial(request):
-    return render(request, "paginas/factorial.html")
+def productos(request):
+    return render(request, 'paginas/productos.html', {'titulo': 'Productos'})
 
-# NUEVA función calculadora
-def calculadora(request):
-    resultado_fibo = None
-    resultado_fact = None
-    resultado_inv = None
+# Lista para almacenar las personas (simulación de base de datos)
+datos = []
 
+def datosPer(request):
+    global datos
     if request.method == "POST":
-        tipo = request.POST.get("tipo")
-
-        # Calcular Fibonacci
-        if tipo == "fibonacci":
-            n = int(request.POST.get("num_fibo"))
-            fibo = [0, 1]
-            for i in range(2, n):
-                fibo.append(fibo[-1] + fibo[-2])
-            resultado_fibo = fibo[:n]
-
-        # Calcular Factorial
-        elif tipo == "factorial":
-            n = int(request.POST.get("num_fact"))
-            fact = 1
-            for i in range(1, n + 1):
-                fact *= i
-            resultado_fact = fact
-
-        # Invertir Número
-        elif tipo == "invertir":
-            num = request.POST.get("num_invertir")
-            resultado_inv = str(num)[::-1]
-
-    return render(request, "paginas/principal.html", {
-        "resultado_fibo": resultado_fibo,
-        "resultado_fact": resultado_fact,
-        "resultado_inv": resultado_inv
-    })
+        ci = request.POST.get("ci")
+        pat = request.POST.get("pat")
+        mat = request.POST.get("mat")
+        nom = request.POST.get("nom")
+        dir = request.POST.get("dir")
+        fnac = request.POST.get("fnac")
+        sal = request.POST.get("sal")
+        if all([ci, pat, mat, nom, dir, fnac, sal]):
+            persona = {
+                "ci": ci,
+                "pat": pat,
+                "mat": mat,
+                "nom": nom,
+                "dir": dir,
+                "fnac": fnac,
+                "sal": sal
+            }
+            datos.append(persona)
+    return render(request, "paginas/persona.html", {"datosper": datos})

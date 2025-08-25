@@ -2,10 +2,12 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('', views.principal3, name='principal'),
-    path('p3/', views.p3, name='p3'),
-    path('invi/', views.invi, name='invi'),
-    path('factorial/', views.factorial, name='factorial'),
-    path('fibonacci/', views.fibonacci, name='fibo'),
-    path('calcular/', views.calculadora, name='calc'),
+    path('', views.principal, name='principal'),
+    path('ejercicio1', views.calculaFac, name='fac'),
+    path('menuprincipal/', views.principal3, name='menuprincipal'),
+    path('factorial/', views.calculaFac, name='factorial'),  # Asegúrate de que esta línea esté presente
+    path('fibonacci/', views.fibonacci, name='fibonacci'),
+    path('invierte/', views.invierte, name='invierte'),
+    path('productos/', views.productos, name='productos'),
+    path('persona/', views.datosPer, name='per'),
 ]

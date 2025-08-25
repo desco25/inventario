@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block titulo %} Productos {% endblock %}
+
+{% block contendio %}
+<h2>Gestión de Productos</h2>
+<p>Aquí puedes ver y gestionar tus productos:</p>
+<ul>
+    {% for producto in productos %}
+        <li>{{ producto.nombre }} - {{ producto.cantidad }} unidades</li>
+    {% empty %}
+        <li>No hay productos registrados.</li>
+    {% endfor %}
+</ul>
+{% if mensaje %}
+    <h3>{{ mensaje }}</h3>
+{% endif %}
+{% endblock %}

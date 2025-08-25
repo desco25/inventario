@@ -4,10 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d483dc89-4b38-4451-a3a7-e18335c241cb" name="Changes" comment="1">
+    <list default="true" id="d483dc89-4b38-4451-a3a7-e18335c241cb" name="Changes" comment="ya dado">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Sinventario/templates/principal.html" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Sinventario/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/Sinventario/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Sinventario/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/Sinventario/views.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -55,6 +55,7 @@
 }</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\LENOVO\Desktop\INS-600\inventario\Sinventario\templates\paginas" />
       <recent name="C:\Users\LENOVO\Desktop\INS-600\inventario\Sinventario" />
     </key>
   </component>
@@ -101,6 +102,10 @@
       <option name="presentableId" value="Default" />
       <updated>1754915149025</updated>
       <workItem from="1754915150014" duration="2411000" />
+      <workItem from="1755095643157" duration="793000" />
+      <workItem from="1755607997694" duration="3103000" />
+      <workItem from="1755692166302" duration="742000" />
+      <workItem from="1756005679404" duration="4232000" />
     </task>
     <task id="LOCAL-00001" summary="1">
       <option name="closed" value="true" />
@@ -110,7 +115,15 @@
       <option name="project" value="LOCAL" />
       <updated>1754916269496</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="ya dado">
+      <option name="closed" value="true" />
+      <created>1754925081271</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1754925081271</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -139,6 +152,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="1" />
-    <option name="LAST_COMMIT_MESSAGE" value="1" />
+    <MESSAGE value="ya dado" />
+    <option name="LAST_COMMIT_MESSAGE" value="ya dado" />
   </component>
 </project>

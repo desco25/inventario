@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block titulo %} Fibonacci {% endblock %}
+
+{% block contendio %}
+<h2>Calculadora de Secuencia Fibonacci</h2>
+<form method="post">
+    {% csrf_token %}
+    <input type="number" name="num" value="{{ num|default_if_none:'' }}" required>
+    <button class="btn btn-success" type="submit">Calcular</button>
+</form>
+
+{% if resultado is not None %}
+    <h1>Secuencia Fibonacci: {{ resultado|join:', ' }}</h1>
+{% endif %}
+{% endblock %}

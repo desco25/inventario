@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block titulo %} Invierte {% endblock %}
+
+{% block contendio %}
+<h2>Invertir Texto o Número</h2>
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="texto" value="{{ texto|default_if_none:'' }}" required>
+    <button class="btn btn-success" type="submit">Invertir</button>
+</form>
+
+{% if resultado is not None %}
+    <h1>Resultado Invertido: {{ resultado }}</h1>
+{% endif %}
+{% endblock %}
