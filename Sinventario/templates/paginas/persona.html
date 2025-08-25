@@ -1,62 +1,101 @@
 {% extends "base.html" %}
 
-{% block titulo %} Datos Personales {% endblock %}
+{% block titulo %} Personas {% endblock %}
 
 {% block contendio %}
-<div class="container mt-4">
-    <h2 class="mb-4 text-primary">Datos Personales</h2>
-    <form method="post" class="row g-2">
-        {% csrf_token %}
-        <div class="col-6">
-            <label for="ci" class="form-label text-info">C.I.:</label>
-            <input type="number" name="ci" class="form-control form-control-sm" required placeholder="C.I.">
-        </div>
-        <div class="col-6">
-            <label for="pat" class="form-label text-info">Ape. Paterno:</label>
-            <input type="text" name="pat" class="form-control form-control-sm" required placeholder="Paterno">
-        </div>
-        <div class="col-6">
-            <label for="mat" class="form-label text-info">Ape. Materno:</label>
-            <input type="text" name="mat" class="form-control form-control-sm" required placeholder="Materno">
-        </div>
-        <div class="col-6">
-            <label for="nom" class="form-label text-info">Nombre(s):</label>
-            <input type="text" name="nom" class="form-control form-control-sm" required placeholder="Nombre">
-        </div>
-        <div class="col-6">
-            <label for="dir" class="form-label text-info">Dirección:</label>
-            <input type="text" name="dir" class="form-control form-control-sm" required placeholder="Dirección">
-        </div>
-        <div class="col-6">
-            <label for="fnac" class="form-label text-info">Fecha Nacimiento:</label>
-            <input type="date" name="fnac" class="form-control form-control-sm" required>
-        </div>
-        <div class="col-6">
-            <label for="sal" class="form-label text-info">Salario:</label>
-            <input type="number" name="sal" step="0.01" class="form-control form-control-sm" required placeholder="Salario">
-        </div>
-        <div class="col-12 text-center mt-3">
-            <button type="submit" class="btn btn-success btn-sm">Enviar</button>
-        </div>
-    </form>
+<div class="main-content">
+    <!-- Título principal -->
+    <h2 class="mb-2 text-primary">Gestión de Personas</h2>
 
-    {% if datosper %}
-        <h2 class="mt-4 text-primary">Lista de Personas</h2>
-        <table class="table table-striped table-bordered">
-            <thead class="table-info">
-                <tr>
-                    <th>C.I.</th>
-                    <th>Ape. Paterno</th>
-                    <th>Ape. Materno</th>
-                    <th>Nombre(s)</th>
-                    <th>Dirección</th>
-                    <th>Fecha Nacimiento</th>
-                    <th>Salario</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for persona in datosper %}
+    <!-- Botones principales -->
+    <div class="mb-4 d-flex justify-content-start">
+        <button type="button" class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#modalNuevo">Nuevo</button>
+        <button type="button" class="btn btn-info me-2" data-bs-toggle="modal" data-bs-target="#modalPlanilla">Planilla</button>
+        <button type="button" class="btn btn-secondary me-2" data-bs-toggle="modal" data-bs-target="#modalListar">Listar</button>
+    </div>
+
+    <!-- ========================== -->
+    <!-- Modal NUEVO (Formulario) -->
+    <!-- ========================== -->
+    <div class="modal fade" id="modalNuevo" tabindex="-1" aria-labelledby="modalNuevoLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title" id="modalNuevoLabel">Registrar Nueva Persona</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <form method="post" action="">
+              {% csrf_token %}
+              <div class="row g-3">
+                <div class="col-md-6">
+                    <input type="text" name="ci" class="form-control" placeholder="Cédula de Identidad" required>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" name="pat" class="form-control" placeholder="Apellido Paterno" required>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" name="mat" class="form-control" placeholder="Apellido Materno" required>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" name="nom" class="form-control" placeholder="Nombres" required>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" name="dir" class="form-control" placeholder="Dirección" required>
+                </div>
+                <div class="col-md-6">
+                    <input type="date" name="fnac" class="form-control" placeholder="Fecha de Nacimiento" required>
+                </div>
+                <div class="col-md-6">
+                    <input type="number" name="sal" class="form-control" placeholder="Salario" step="0.01" required>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" name="cargo" class="form-control" placeholder="Cargo" required>
+                </div>
+                <div class="col-md-6">
+                    <input type="tel" name="telefono" class="form-control" placeholder="Teléfono" required>
+                </div>
+              </div>
+              <div class="mt-4 text-end">
+                <button type="submit" name="action" value="guardar" class="btn btn-success">Guardar</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================== -->
+    <!-- Modal LISTAR PERSONAS -->
+    <!-- ========================== -->
+    <div class="modal fade" id="modalListar" tabindex="-1" aria-labelledby="modalListarLabel" aria-hidden="true">
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+          <div class="modal-header bg-secondary text-white">
+            <h5 class="modal-title" id="modalListarLabel">Lista de Personas</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            {% if datosper %}
+              <div class="table-responsive">
+                <table class="table table-striped table-bordered">
+                  <thead class="table-primary">
                     <tr>
+                        <th>CI</th>
+                        <th>Apellido Paterno</th>
+                        <th>Apellido Materno</th>
+                        <th>Nombres</th>
+                        <th>Dirección</th>
+                        <th>Fecha Nacimiento</th>
+                        <th>Salario</th>
+                        <th>Cargo</th>
+                        <th>Teléfono</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for persona in datosper %}
+                      <tr>
                         <td>{{ persona.ci }}</td>
                         <td>{{ persona.pat }}</td>
                         <td>{{ persona.mat }}</td>
@@ -64,12 +103,67 @@
                         <td>{{ persona.dir }}</td>
                         <td>{{ persona.fnac }}</td>
                         <td>{{ persona.sal }}</td>
+                        <td>{{ persona.cargo }}</td>
+                        <td>{{ persona.telefono }}</td>
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            {% else %}
+              <div class="alert alert-warning">No hay personas registradas.</div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================== -->
+    <!-- Modal PLANILLA -->
+    <!-- ========================== -->
+    <div class="modal fade" id="modalPlanilla" tabindex="-1" aria-labelledby="modalPlanillaLabel" aria-hidden="true">
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+          <div class="modal-header bg-info text-white">
+            <h5 class="modal-title" id="modalPlanillaLabel">Planilla de Sueldos</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            {% if planilla_data %}
+              <div class="table-responsive">
+                <table class="table table-striped table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>C.I.</th>
+                      <th>Nombre Completo</th>
+                      <th>Salario</th>
+                      <th>AFP (12.71%)</th>
+                      <th>IVA (13%)</th>
+                      <th>Total Descuento</th>
+                      <th>Líquido Pagable</th>
                     </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    {% else %}
-        <p class="text-warning mt-3">No hay datos guardados.</p>
-    {% endif %}
+                  </thead>
+                  <tbody>
+                    {% for data in planilla_data %}
+                      <tr>
+                        <td>{{ data.ci }}</td>
+                        <td>{{ data.nombre_completo }}</td>
+                        <td>{{ data.salario }}</td>
+                        <td>{{ data.afp }}</td>
+                        <td>{{ data.iva }}</td>
+                        <td>{{ data.total_descuento }}</td>
+                        <td>{{ data.liquido }}</td>
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            {% else %}
+              <div class="alert alert-warning">No hay datos de planilla disponibles.</div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
 </div>
 {% endblock %}

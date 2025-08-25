@@ -42,24 +42,59 @@ def productos(request):
 datos = []
 
 def datosPer(request):
-    global datos
+    if 'datos' not in request.session:
+        request.session['datos'] = []
+    datos = request.session['datos']
+
     if request.method == "POST":
-        ci = request.POST.get("ci")
-        pat = request.POST.get("pat")
-        mat = request.POST.get("mat")
-        nom = request.POST.get("nom")
-        dir = request.POST.get("dir")
-        fnac = request.POST.get("fnac")
-        sal = request.POST.get("sal")
-        if all([ci, pat, mat, nom, dir, fnac, sal]):
-            persona = {
-                "ci": ci,
-                "pat": pat,
-                "mat": mat,
-                "nom": nom,
-                "dir": dir,
-                "fnac": fnac,
-                "sal": sal
-            }
-            datos.append(persona)
-    return render(request, "paginas/persona.html", {"datosper": datos})
+        action = request.POST.get("action")
+        if action == "guardar":
+            ci = request.POST.get("ci")
+            pat = request.POST.get("pat")
+            mat = request.POST.get("mat")
+            nom = request.POST.get("nom")
+            dir = request.POST.get("dir")
+            fnac = request.POST.get("fnac")
+            sal = request.POST.get("sal")
+            cargo = request.POST.get("cargo")
+            telefono = request.POST.get("telefono")
+            if all([ci, pat, mat, nom, dir, fnac, sal, cargo, telefono]):
+                try:
+                    sal = float(sal)  # Convertir salario a float
+                    # Verificar si la persona con esa CI ya existe
+                    if not any(persona['ci'] == ci for persona in datos):
+                        persona = {
+                            "ci": ci,
+                            "pat": pat,
+                            "mat": mat,
+                            "nom": nom,
+                            "dir": dir,
+                            "fnac": fnac,
+                            "sal": sal,
+                            "cargo": cargo,
+                            "telefono": telefono
+                        }
+                        datos.append(persona)
+                        request.session['datos'] = datos  # Guardar cambios en la sesión
+                except ValueError:
+                    pass  # Manejar si el salario no es un número válido
+            else:
+                # Manejar si algún campo está vacío
+                pass
+    # Calcular datos de la planilla para cada persona
+    planilla_data = []
+    for persona in datos:
+        afp = persona['sal'] * 0.1271
+        iva = persona['sal'] * 0.13
+        total_descuento = afp + iva
+        liquido = persona['sal'] - total_descuento
+        planilla_data.append({
+            'ci': persona['ci'],
+            'nombre_completo': f"{persona['pat']} {persona['mat']} {persona['nom']}",
+            'salario': persona['sal'],
+            'afp': round(afp, 2),
+            'iva': round(iva, 2),
+            'total_descuento': round(total_descuento, 2),
+            'liquido': round(liquido, 2)
+        })
+    return render(request, "paginas/persona.html", {"datosper": datos, "planilla_data": planilla_data})

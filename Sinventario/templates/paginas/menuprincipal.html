@@ -1,9 +1,55 @@
 {% extends "base.html" %}
 
-{% block titulo %} {{ titulo }} {% endblock %}
+{% block titulo %} Yo {% endblock %}
 
 {% block contendio %}
-    <h2>pagina principal</h2>
-    <h1>Bienvenido al Sistema de Inventario</h1>
-    <p>aqui puedes gestionar tus productos de manera eficiente</p>
+<div class="main-content">
+    <div class="container-fluid py-4" style="background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+        <h2 class="mb-4 text-dark" style="font-family: 'Arial', sans-serif; font-weight: bold; color: #2c3e50;">Mi Perfil Personal</h2>
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-2 text-center">
+                <div class="profile-logo" style="background-color: #3498db; border-radius: 50%; width: 100px; height: 100px; display: flex; align-items: center; justify-content: center; color: white; font-size: 40px;">
+                    <i class="bi bi-person-fill"></i> <!-- Logo de persona -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="p-3 bg-white border border-secondary rounded" style="background-color: #ffffff;">
+                    <h6 class="text-muted" style="font-family: 'Arial', sans-serif;">Nombre Completo</h6>
+                    <p class="mb-0" style="font-family: 'Arial', sans-serif; font-size: 16px; color: #2c3e50;">{{ persona.nombre_completo }}</p>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="p-3 bg-white border border-secondary rounded" style="background-color: #ffffff;">
+                    <h6 class="text-muted" style="font-family: 'Arial', sans-serif;">Cédula de Identidad</h6>
+                    <p class="mb-0" style="font-family: 'Arial', sans-serif; font-size: 16px; color: #2c3e50;">{{ persona.ci }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="p-3 bg-white border border-secondary rounded" style="background-color: #ffffff;">
+                    <h6 class="text-muted" style="font-family: 'Arial', sans-serif;">Teléfono</h6>
+                    <p class="mb-0" style="font-family: 'Arial', sans-serif; font-size: 16px; color: #2c3e50;">{{ persona.telefono }}</p>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="p-3 bg-white border border-secondary rounded" style="background-color: #ffffff;">
+                    <h6 class="text-muted" style="font-family: 'Arial', sans-serif;">Carrera</h6>
+                    <p class="mb-0" style="font-family: 'Arial', sans-serif; font-size: 16px; color: #2c3e50;">{{ persona.carrera }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 mb-3">
+                <div class="p-3 bg-white border border-secondary rounded" style="background-color: #ffffff;">
+                    <h6 class="text-muted" style="font-family: 'Arial', sans-serif;">Instituto</h6>
+                    <p class="mb-0" style="font-family: 'Arial', sans-serif; font-size: 16px; color: #2c3e50;">{{ persona.instituto }}</p>
+                </div>
+            </div>
+        </div>
+        <p class="text-muted mt-4" style="font-family: 'Arial', sans-serif; font-style: italic;">Última actualización: {{ current_datetime|date:"h:i A -04, l, d F Y" }}</p>
+    </div>
+</div>
 {% endblock %}
