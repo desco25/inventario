@@ -1,4 +1,8 @@
 from django.shortcuts import render, redirect
+from django.contrib import messages
+
+USUARIO = "admin"
+CONTRASENA = "1234"
 
 def principal(request):
     return render(request, 'paginas/menuprincipal.html', {'titulo': 'Inicio'})
@@ -98,3 +102,35 @@ def datosPer(request):
             'liquido': round(liquido, 2)
         })
     return render(request, "paginas/persona.html", {"datosper": datos, "planilla_data": planilla_data})
+
+
+
+def login_view(request):
+    if request.method == "POST":
+        usuario = request.POST.get("usuario")
+        contrasena = request.POST.get("contrasena")
+
+        if usuario == USUARIO and contrasena == CONTRASENA:
+            request.session['usuario'] = usuario  # Guardamos en sesión
+            return redirect('dashboard')
+        else:
+            messages.error(request, "Usuario o contraseña incorrectos.")
+            return redirect('login')
+
+    return render(request, "login.html")
+
+
+def dashboard(request):
+    # Validar si hay sesión activa
+    if 'usuario' not in request.session:
+        messages.warning(request, "Primero inicia sesión.")
+        return redirect('login')
+
+    return render(request, "paginas/menuprincipal.html", {"usuario": request.session['usuario']})
+
+
+def logout_view(request):
+    # Cerrar sesión
+    request.session.flush()
+    messages.info(request, "Sesión cerrada correctamente.")
+    return redirect('login')
