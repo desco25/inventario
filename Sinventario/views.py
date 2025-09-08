@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
+from .models import Producto,Cliente
 
 USUARIO = "admin"
 CONTRASENA = "1234"
@@ -134,3 +135,6 @@ def logout_view(request):
     request.session.flush()
     messages.info(request, "Sesión cerrada correctamente.")
     return redirect('login')
+
+def index(request):
+    return render(request, "productos/index.html",{"productos1":Producto})

@@ -1,0 +1,80 @@
+{%  extends "base.html" %}
+
+{% block contnido %} 
+<h1> LISTADO DE PRODUCTOS </H1>
+
+<div class="card">
+    <div class="card-header">
+       <a
+        name="nuevo"
+        id=""
+        class="btn btn-primary"
+        href="#"
+        role="button"
+        >Nuevo Producto</a>
+        <a
+        name="impresion"
+        id=""
+        class="btn btn-success"
+        href="#"
+        role="button"
+        >Impresion</a>
+    </div>
+    <div class="card-body">
+        <h4 class="card-title">PRODUCTOS</h4>
+        <div  class="table-responsive"  >
+            <table  class="table table-primary"  >
+                <thead>
+                    <tr>
+                        <th scope="col">Codigo</th>
+                        <th scope="col">Descripcion</th>
+                        <th scope="col">Marca</th>
+                        <th scope="col">Cantidad</th>
+                        <th scope="col">Precio</th>
+                        <th scope="col">Imagen</th>
+                        <th scope="col">Accion</th>
+                        
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for producto in productos1 %}
+
+                    <tr >
+                        <td>{{ producto.id }}</td>
+                        <td>{{ producto.descripcion }}</td>
+                        <td>{{ producto.marca }}</td>
+                        <td>{{ producto.cantidad }}</td>
+                        <td>{{ producto.precio }}</td>
+                        <td> <img src="{{ producto.imagen.url }}" alt="Imagen del producto" width="50" heigth="50"></td>
+                        <td>
+                            <a
+                            name="modifica"
+                            id=""
+                            class="btn btn-warning"
+                            href="{% url 'modprod' producto.id %}"
+                            role="button"
+                            >Modificar</a>
+                            <a
+                            name="elimina"
+                            id=""
+                            class="btn btn-danger"
+                            href="{% url 'eliminaprod' producto.id %}"
+                            role="button"
+                            >Eliminar</a>
+                            
+                            </td>
+                    </tr>
+                 {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+    </div>
+    <div class="card-footer text-muted">
+        Sistema de Inventarios
+    </div>
+</div>
+
+
+{%endblock%}
